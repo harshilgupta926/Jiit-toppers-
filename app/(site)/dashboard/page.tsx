@@ -213,7 +213,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       span: 'w-6',
       node: (
         <Widget title="Quick actions" icon={<Sparkles size={18} />}>
-          <div className="row" style={{ gap: 8 }}>
+          <div className="row dashboard-quick-actions" style={{ gap: 8 }}>
             {quickActions.slice(0, 8).map(action => <Link key={action.label} href={action.href} className="chip">{action.label}</Link>)}
           </div>
         </Widget>
@@ -225,7 +225,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     <div className="container stack stack-lg">
       <div className="tb-hello">
         <p className="tb-hello-text"><span className="muted">{greeting()},</span> <strong>{firstName ?? 'there'}</strong></p>
-        <div className="row" style={{ gap: 8 }}>
+        <div className="row tb-hello-actions" style={{ gap: 8 }}>
           <GetAndroidApp compact />
           {user && <CustomizeDashboard widgets={WIDGETS} active={layout} />}
         </div>
