@@ -225,7 +225,7 @@ export function ResourceLibrary({ view = 'browse', initialCategory = 'ALL', init
     return <section className="jt-source-panel"><h2>Sign in to access Study Vault</h2><p>Sign in to browse, submit and report academic resources.</p><Link className="jt-primary jt-link-button" href="/sign-in">Sign in</Link></section>;
   }
 
-  return <section className="jt-resource-library" aria-labelledby="resource-library-title">
+  return <section className="jt-resource-library" aria-labelledby="resource-library-title" aria-busy={loading}>
     <div className="jt-source-heading">
       <div><span className="jt-kicker">COMMUNITY STUDY VAULT</span><h2 id="resource-library-title">Academic resources</h2></div>
       <p>Share Google Drive resources with classmates. Every link is checked by an admin before students can access it.</p>
@@ -273,7 +273,7 @@ export function ResourceLibrary({ view = 'browse', initialCategory = 'ALL', init
 
     {notice && <p className="jt-resource-notice" role="status">{notice}</p>}
     {error && <p className="jt-resource-error" role="alert">{error}</p>}
-    {loading ? <p className="jt-lead">Loading resources…</p> : visibleSubmissions.length === 0
+    {loading ? <div className="jt-resource-skeleton-list" role="status" aria-label="Loading resources"><span className="sr-only">Loading resources…</span>{[0, 1, 2].map(item => <div className="jt-card jt-resource-skeleton" key={item}><span /><span /><span /></div>)}</div> : visibleSubmissions.length === 0
       ? <div className="jt-card"><h3>{snapshot.isAdmin ? 'Nothing in this section yet' : 'No approved resources yet'}</h3><p>{snapshot.isAdmin ? 'New student submissions will appear here for review.' : 'Be the first to contribute useful study material.'}</p></div>
       : <div className="jt-resource-submissions">{paged.pageItems.map(group => <article className="jt-card jt-resource-submission" key={group.id}>
         <div className="jt-resource-group-head">
