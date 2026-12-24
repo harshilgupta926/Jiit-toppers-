@@ -103,14 +103,21 @@ export function WorldBackground() {
       refresh();
       loadWeather();
     });
-    // The sun moves: update the sky every minute, and the weather every 15.
+    // Pause periodic work in background tabs; refresh once when the tab returns.
+    const onVisibility = () => {
+      if (document.hidden) return;
+      refresh();
+      loadWeather();
+    };
     window.addEventListener('jt-theme-change', refresh);
-    const minute = window.setInterval(refresh, 60000);
+    document.addEventListener('visibilitychange', onVisibility);
+    const minute = window.setInterval(() => { if (!document.hidden) refresh(); }, 60000);
     const quarter = window.setInterval(loadWeather, 15 * 60000);
 
     return () => {
       unsubscribe();
       window.removeEventListener('jt-theme-change', refresh);
+      document.removeEventListener('visibilitychange', onVisibility);
       window.clearInterval(minute);
       window.clearInterval(quarter);
       cancelled = true;
