@@ -28,6 +28,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <div className="shell">
         <SiteHeader viewer={toShellViewer(viewer)} />
         <main id="main" className="shell-main" tabIndex={-1} style={{ outline: 'none' }}>
+          <FestivalGreeting firstName={firstName} />
           {children}
         </main>
         <NextStop />
@@ -39,7 +40,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <PortalAutoSync />
         <ReminderAgent />
         <RoomShareAgent signedIn={viewer.state === 'signed-in'} />
-        <FestivalGreeting firstName={firstName} />
         <SyncAgent state={viewer.state} userId={viewer.user?.id ?? null} />
         {viewer.state === 'signed-in' && <IdleSignOut />}
       </div>
