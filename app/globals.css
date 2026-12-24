@@ -3974,3 +3974,24 @@ html:not([data-theme='dark'])[data-sky='night'] .page-head .eyebrow { text-shado
 }
 .lite .keep-portcullis, .lite .keep-banner, .lite .keep-loader-bar { animation: none !important; }
 .lite .keep-portcullis { transform: translateY(-40px); }
+
+/* Phone visual consistency: no side-dependent lighting behind dashboard controls. */
+@media (max-width: 720px) {
+  .world:not([data-station='home']) .world-veil {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
+  .tb-hello { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .tb-hello-text { width: 100%; background: var(--surface); box-sizing: border-box; overflow-wrap: anywhere; }
+  .tb-hello-actions { width: 100%; }
+  .tb-hello-actions > .btn { flex: 1 1 auto; justify-content: center; white-space: normal; }
+  .tb-head, .tb-card { background: var(--surface); }
+  .dashboard-quick-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-quick-actions .chip { display: flex; align-items: center; justify-content: center; min-height: 44px; white-space: normal; text-align: center; line-height: 1.3; padding: 6px 8px; text-decoration: none; }
+  .site-footer .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .footer-workspace .footer-links, .footer-campus .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  .site-footer .footer-links a { min-height: 44px; }
+  .site-footer .footer-bottom { padding-inline-end: 54px; }
+}
+@media (max-width: 340px) {
+  .dashboard-quick-actions { grid-template-columns: minmax(0, 1fr); }
+}
