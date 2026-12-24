@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Bell, LayoutDashboard, LifeBuoy, LogIn, LogOut, Menu as MenuIcon, Search, Settings, Shield, ShieldCheck, UserRound, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ShellViewer } from '@/lib/auth/viewer';
 import { dashboardNav, primaryNav, navGroups } from '@/lib/site/nav';
 import { Menu } from '@/components/ui/interactive';
@@ -12,7 +12,7 @@ import { initials } from '@/components/ui/display';
 import dynamic from 'next/dynamic';
 import { NavGroups } from '@/components/shell/nav-groups';
 import { NavIcon } from './nav-icon';
-import { ThemeToggle } from './theme';
+import { ThemeSelector, ThemeToggle } from './theme';
 import { HeaderGetApp } from './app-install';
 
 // The command palette is opened by few visitors, so its code loads on intent
@@ -59,6 +59,7 @@ export function SiteHeader({ viewer }: { viewer: ShellViewer }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteUsed, setPaletteUsed] = useState(false);
+  const drawerRef = useRef<HTMLElement | null>(null);
   if (paletteOpen && !paletteUsed) setPaletteUsed(true);
   const signedIn = viewer.state === 'signed-in';
   const unread = useUnreadCount(signedIn && Boolean(viewer.userId));
@@ -93,12 +94,35 @@ export function SiteHeader({ viewer }: { viewer: ShellViewer }) {
   useEffect(() => {
     if (!drawerOpen) return;
     const overflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = 'hidden';
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setDrawerOpen(false); };
+    const drawer = drawerRef.current;
+    const focusable = () => Array.from(drawer?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? []);
+    focusable()[0]?.focus();
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDrawerOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = focusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
     document.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = overflow;
       document.removeEventListener('keydown', onKey);
+      if (previousFocus?.isConnected) previousFocus.focus();
     };
   }, [drawerOpen]);
 
@@ -174,6 +198,7 @@ export function SiteHeader({ viewer }: { viewer: ShellViewer }) {
             <motion.aside
               id="mobile-drawer"
               className="drawer"
+              ref={drawerRef}
               role="dialog"
               aria-modal="true"
               aria-label="Navigation"
@@ -209,7 +234,24 @@ export function SiteHeader({ viewer }: { viewer: ShellViewer }) {
                     <span>Contact<small>Report a problem, send feedback or ask for help</small></span>
                   </Link>
                 </div>
+                {signedIn && (
+                  <div className="drawer-group">
+                    <p className="drawer-group-label">Your account</p>
+                    <Link href="/account" className="drawer-link" aria-current={isActive(pathname, '/account') ? 'page' : undefined}>
+                      <span className="drawer-link-icon"><UserRound size={18} aria-hidden="true" /></span>
+                      <span>Profile<small>Your student details</small></span>
+                    </Link>
+                    <Link href="/notifications" className="drawer-link" aria-current={isActive(pathname, '/notifications') ? 'page' : undefined}>
+                      <span className="drawer-link-icon"><Bell size={18} aria-hidden="true" /></span>
+                      <span>Notifications<small>{unread ? `${unread} unread` : 'Your updates'}</small></span>
+                    </Link>
+                  </div>
+                )}
               </nav>
+              <div className="drawer-preferences">
+                <span className="drawer-group-label">Appearance</span>
+                <ThemeSelector />
+              </div>
               <div className="drawer-foot">
                 {signedIn ? (
                   <>
