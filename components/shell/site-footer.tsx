@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { primaryNav } from '@/lib/site/nav';
 import { OWNER, OWNER_LINKS, PROJECT_LINKS } from '@/lib/site/owner';
@@ -6,8 +9,16 @@ import { FeedbackLinks } from './feedback-links';
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  const footerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 720px)');
+    const sync = () => footerRef.current?.querySelectorAll<HTMLDetailsElement>('.footer-section').forEach(section => { section.open = !media.matches; });
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" ref={footerRef}>
       <div className="container">
         <div className="footer-grid">
           <div className="stack stack-sm footer-about">
@@ -25,15 +36,15 @@ export function SiteFooter() {
               ))}
             </div>
           </div>
-          <div className="footer-workspace">
-            <h2 className="footer-title">Workspace</h2>
+          <details className="footer-workspace footer-section" open>
+            <summary className="footer-title">Workspace</summary>
             <ul className="footer-links">
               <li><Link href="/dashboard">Dashboard</Link></li>
               {primaryNav.slice(0, 4).map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
             </ul>
-          </div>
-          <div className="footer-campus">
-            <h2 className="footer-title">Campus life</h2>
+          </details>
+          <details className="footer-campus footer-section" open>
+            <summary className="footer-title">Campus life</summary>
             <ul className="footer-links">
               {primaryNav.slice(4).map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
               <li><Link href="/settings">Settings</Link></li>
@@ -42,9 +53,9 @@ export function SiteFooter() {
               <li><Link href="/changelog">What&apos;s new</Link></li>
               <li><Link href="/status">Status</Link></li>
             </ul>
-          </div>
-          <div className="footer-more">
-            <h2 className="footer-title">More</h2>
+          </details>
+          <details className="footer-more footer-section" open>
+            <summary className="footer-title">More</summary>
             <ul className="footer-links">
               <FeedbackLinks />
               {PROJECT_LINKS.map(link => (
@@ -52,7 +63,7 @@ export function SiteFooter() {
               ))}
               <li><a href={OWNER.portfolio} target="_blank" rel="noopener noreferrer">Builder&apos;s portfolio ↗</a></li>
             </ul>
-          </div>
+          </details>
         </div>
         <div className="footer-bottom">
           <span>© {year} JIIT Toppers. Student-led and independent.</span>
