@@ -3995,3 +3995,35 @@ html:not([data-theme='dark'])[data-sky='night'] .page-head .eyebrow { text-shado
 @media (max-width: 340px) {
   .dashboard-quick-actions { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Final phone polish; keep original desktop styling and navigation. */
+.footer-section > summary { list-style: none; cursor: pointer; }
+.footer-section > summary::-webkit-details-marker { display: none; }
+.footer-section > summary::after { content: '+'; margin-inline-start: 8px; }
+.footer-section[open] > summary::after { content: '−'; }
+@media (max-width: 720px) {
+  .site-header-inner, .site-header[data-scrolled='true'] .site-header-inner {
+    background: #24211e; box-shadow: 0 2px 8px rgb(0 0 0 / .22); border-radius: 12px;
+  }
+  .site-header .header-actions .icon-btn, .site-header .search-trigger { box-shadow: none; border-radius: 10px; }
+  .tb-hello { gap: 4px; }
+  .tb-hello-text { background: none; border: 0; padding: 6px 0; font-size: 1rem; }
+  .tb-hello-actions > a[download] { flex: 0 1 auto; background: var(--surface); color: var(--ink); border: 1px solid var(--border); box-shadow: none; font-size: .8rem; }
+  .tb-head, .tb-card { padding: 12px; box-shadow: none; border-radius: 12px; }
+  .tb-title { font-size: clamp(1.2rem, 5vw, 1.55rem); line-height: 1.15; }
+  .tb-date { gap: 5px; }
+  .tb-days { border-radius: 12px; }
+  .tb-day { border-radius: 9px; font-size: .85rem; }
+  .dash-grid .card { box-shadow: none; }
+  .dashboard-quick-actions .chip { box-shadow: none; border-radius: 10px; font-size: .8rem; }
+  .tabbar { background: var(--surface); box-shadow: 0 2px 12px rgb(0 0 0 / .18); }
+  .tabbar a { min-height: 48px; }
+  .world:not([data-station='home']) .world-veil { background: color-mix(in srgb, var(--bg) 97%, transparent); }
+  .site-footer .footer-section { border-top: 1px solid rgb(255 255 255 / .15); }
+  .site-footer .footer-section > summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin: 0; }
+  .site-footer .footer-section[open] > summary { margin-bottom: 6px; }
+  .site-footer .footer-grid { gap: 4px; }
+  .site-footer .footer-about { margin-bottom: 8px; }
+  .site-footer .footer-bottom { padding-inline-end: 54px; }
+  .topper-anchor:not([data-open]) .topper-svg { width: 44px; }
+}
