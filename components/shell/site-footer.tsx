@@ -25,14 +25,14 @@ export function SiteFooter() {
               ))}
             </div>
           </div>
-          <div>
+          <div className="footer-workspace">
             <h2 className="footer-title">Workspace</h2>
             <ul className="footer-links">
               <li><Link href="/dashboard">Dashboard</Link></li>
               {primaryNav.slice(0, 4).map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
             </ul>
           </div>
-          <div>
+          <div className="footer-campus">
             <h2 className="footer-title">Campus life</h2>
             <ul className="footer-links">
               {primaryNav.slice(4).map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
