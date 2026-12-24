@@ -3747,3 +3747,71 @@ html:not([data-theme='dark'])[data-sky='night'] .page-head .eyebrow { text-shado
 .tb-campus button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; cursor: pointer; }
 .tb-campus button[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm, 0 1px 2px rgb(0 0 0 / 0.08)); font-weight: 600; }
 .tb-campus button:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+
+
+/* ---------- Mobile usability and low-power refinements ---------- */
+@media (max-width: 720px) {
+  :root { --gutter: 16px; --header-h: 58px; }
+  html { scroll-padding-top: calc(var(--header-h) + 12px); }
+  .page-head { padding-top: 28px; }
+  .page-head-inner { align-items: flex-start; gap: 14px; }
+  .page-head-actions { width: 100%; }
+  .page-head-actions .btn { flex: 1 1 auto; }
+  .section { padding-block: 36px; }
+  .card { min-width: 0; }
+  .form-grid.two,
+  .jt-resource-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .jt-resource-group-head { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .jt-resource-file { min-width: 0; }
+  .jt-resource-file-info { min-width: 0; overflow-wrap: anywhere; }
+  .jt-resource-actions { flex-wrap: wrap; }
+  .jt-resource-actions > * { min-height: 40px; }
+  .tabbar a { min-width: 0; }
+}
+@media (max-width: 420px) {
+  :root { --gutter: 12px; }
+  body { font-size: 14px; }
+  .container { padding-inline: var(--gutter); }
+  .site-header-inner { gap: 6px; }
+  .brand-mark { width: 32px; height: 32px; }
+  .brand-name { font-size: 0.86rem; }
+  .header-actions { gap: 4px; }
+  .header-actions .icon-btn,
+  .search-trigger { width: 34px; height: 34px; }
+  .tabbar { left: 6px; right: 6px; bottom: max(6px, env(safe-area-inset-bottom)); }
+  .tabbar a { font-size: 0.62rem; }
+  .jt-resource-upload { padding: 14px; }
+  .jt-resource-actions > button,
+  .jt-resource-actions > a { flex: 1 1 auto; }
+}
+@media (hover: none) and (pointer: coarse) {
+  button, .btn, .chip, .nav-link { touch-action: manipulation; }
+  .icon-btn { min-width: 40px; min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Study Vault loading placeholders */
+.jt-resource-skeleton-list { display: grid; gap: 14px; }
+.jt-resource-skeleton { display: grid; gap: 12px; }
+.jt-resource-skeleton > span {
+  display: block;
+  height: 12px;
+  max-width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--surface-2), var(--surface-3), var(--surface-2));
+  background-size: 200% 100%;
+  animation: jt-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+.jt-resource-skeleton > span:first-child { width: 42%; height: 18px; }
+.jt-resource-skeleton > span:nth-child(2) { width: 76%; }
+.jt-resource-skeleton > span:nth-child(3) { width: 58%; }
+@keyframes jt-skeleton-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .jt-resource-skeleton > span { animation: none; } }
