@@ -44,7 +44,11 @@ function fixture({ role = 'ADMIN', signedIn = true, allowed = true, verified = t
       count: async () => count,
       findUnique: async () => missing ? null : resource,
       findFirst: async ({ where }) => !missing && where.uploaderId === resource.uploaderId && where.status === resource.status ? resource : null,
-      update: async ({ data }) => { writes.push(data); return { ...resource, ...data }; },
+      update: async ({ data, select }) => {
+        writes.push(data);
+        const updated = { ...resource, ...data };
+        return select ? Object.fromEntries(Object.keys(select).filter(key => select[key]).map(key => [key, updated[key]])) : updated;
+      },
     },
     $transaction: async fn => fn({
       resourceSubmission: { create: async () => ({ id: 'g1' }) },
