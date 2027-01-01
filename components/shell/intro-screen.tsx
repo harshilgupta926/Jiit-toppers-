@@ -57,7 +57,7 @@ export function IntroScreen() {
         <p className="intro-title">
           {TITLE.map(word => (
             <span key={word} className="intro-word">
-              {[...word].map(char => <span key={letter} style={{ animationDelay: `${1.65 + letter++ * 0.0275}s` }}>{char}</span>)}
+              {[...word].map(char => <span key={letter} style={{ animationDelay: `${3.3 + letter++ * 0.055}s` }}>{char}</span>)}
             </span>
           ))}
         </p>
