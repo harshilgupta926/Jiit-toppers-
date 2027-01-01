@@ -5,6 +5,12 @@ test.afterAll(() => db.$disconnect());
 
 test('a visitor finds a subject, keeps it, ticks a file and never sees private files', async ({ page, request }) => {
   const problems = watchForErrors(page);
+  // A signed-out visitor may see the delayed sign-in reminder during this journey.
+  // Dismiss it through the real button without changing the site or its checks.
+  await page.addLocatorHandler(
+    page.getByRole('dialog', { name: 'Sign in for the full experience' }),
+    dialog => dialog.getByRole('button', { name: 'Not now' }).click(),
+  );
   await db.vaultSubjectOpen.deleteMany();
   await page.goto('/vault');
   // Nothing is listed until a branch and a semester are chosen, in that order.

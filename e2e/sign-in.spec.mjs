@@ -7,9 +7,15 @@ test.afterAll(() => db.$disconnect());
 /** Presses the button and reads what this site would send to Google. The real Google is never opened. */
 async function goToGoogle(page, next) {
   await page.goto(`/sign-in?next=${encodeURIComponent(next)}`);
+  // A fresh visit includes the real opening animation. Wait for it to finish.
+  await expect(page.locator('.intro-screen')).toBeHidden();
   await expectNoSideScroll(page);
-  // Nothing, such as the bottom bar, may cover any part of the button.
-  expect(await page.getByRole('link', { name: 'Continue with Google' }).evaluate(link => {
+  const google = page.getByRole('link', { name: 'Continue with Google' });
+  await expect(google).toBeVisible();
+  // Scroll as a visitor would, then still verify that neither the header nor the
+  // bottom navigation covers either edge of the button, including after errors.
+  await google.evaluate(link => link.scrollIntoView({ block: 'center', inline: 'nearest' }));
+  await expect.poll(() => google.evaluate(link => {
     const { left, width, top, bottom } = link.getBoundingClientRect();
     return [top + 3, bottom - 3].every(y => link.contains(document.elementFromPoint(left + width / 2, y)));
   })).toBe(true);
@@ -19,7 +25,7 @@ async function goToGoogle(page, next) {
     sent = new URL(response.headers().location);
     await route.fulfill({ status: 200, contentType: 'text/html', headers: { 'set-cookie': response.headers()['set-cookie'] }, body: '<h1>Google</h1>' });
   }, { times: 1 });
-  await page.getByRole('link', { name: 'Continue with Google' }).click();
+  await google.click();
   await expect(page.getByRole('heading', { name: 'Google', exact: true })).toBeVisible();
   expect(sent.origin).toBe('https://accounts.google.com');
   return sent.searchParams;

@@ -66,3 +66,9 @@
   .subject-card:not(.sandook-card) .subject-card-link { font-size: 0.86rem; -webkit-hyphens: auto; hyphens: auto; }
   .subject-card:not(.sandook-card) .subject-card-pin { right: 8px; }
 }
+
+/* Keep the chest's stretched subject link inside its own grid cell. Long
+   subject names (especially on phones) must never cover another card. */
+.subject-card.sandook-chest-tile { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.sandook-chest-tile .sandook-chest-overlay { min-width: 0; width: 100%; }
+.sandook-chest-tile .subject-card-link { max-width: 100%; overflow-wrap: anywhere; }

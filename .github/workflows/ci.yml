@@ -71,12 +71,17 @@ jobs:
             kill "$(cat /tmp/jiit-toppers-next.pid)" 2>/dev/null || true
           fi
 
-  # Browser journeys, in parallel with `check` so it takes no longer than before.
-  # Everything here is made up for the run: the database is thrown away with the
-  # job, and playwright.config.mjs stands in for the sign-in service and Google.
-  e2e:
+  # Each browser project gets its own runner and disposable database. Playwright
+  # runs the setup project as a dependency for each, so private-file/admin fixtures
+  # are still exercised and the two browser projects cannot race on shared rows.
+  e2e-browser:
+    name: e2e-browser (${{ matrix.project }})
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [desktop, phone]
     services:
       postgres:
         image: postgres:16
@@ -106,14 +111,26 @@ jobs:
       - run: npx prisma migrate deploy
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- --project=${{ matrix.project }}
       - name: Keep the report when a journey fails
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.project }}
           path: |
             playwright-report/
             test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+  # Keep the existing required e2e check name. Neither a failed nor a cancelled
+  # browser job can make this check green.
+  e2e:
+    runs-on: ubuntu-latest
+    needs: e2e-browser
+    if: ${{ always() }}
+    steps:
+      - name: Require both browser projects to pass
+        env:
+          RESULT: ${{ needs.e2e-browser.result }}
+        run: test "$RESULT" = success

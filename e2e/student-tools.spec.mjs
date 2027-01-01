@@ -17,8 +17,14 @@ test('compact home retains the original interactive mascot and academic shortcut
   await mascot.dblclick();
   await expect(page.getByRole('button', { name: 'Close Topper, the assistant' }).locator('svg')).toBeVisible();
   await page.getByRole('button', { name: 'Close Topper, the assistant' }).click();
-  await expect(page.locator('.home-launch a[href="/portal"]')).toBeVisible();
-  await expect(page.locator('.home-launch a[href="/timetable"]')).toBeVisible();
+  // Compact screens expose these shortcuts in the main dock rather than the
+  // duplicate home-launch dock, which is deliberately hidden at this width.
+  const dock = page.getByRole('navigation', { name: 'Main dock navigation' });
+  for (const [name, href] of [['Portal', '/portal'], ['Timetable', '/timetable']]) {
+    const shortcut = dock.getByRole('link', { name, exact: true });
+    await expect(shortcut).toBeVisible();
+    await expect(shortcut).toHaveAttribute('href', href);
+  }
   await expectNoSideScroll(page);
 });
 
