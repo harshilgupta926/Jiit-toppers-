@@ -59,7 +59,7 @@
 
 /* One row of books that slides sideways on a phone and wraps on anything wider. */
 @media (max-width: 720px) {
-  .subject-grid:not(.sandook-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+  .subject-grid:not(.sandook-grid):not(.book-row) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
   .subject-card:not(.sandook-card) { min-height: 204px; padding: 18px 13px 14px 25px; }
   .subject-card:not(.sandook-card)::before { inset: 6px 6px 6px 20px; }
   .subject-card:not(.sandook-card) .subject-card-seal { width: 36px; height: 36px; }
@@ -69,6 +69,20 @@
 
 /* Keep the chest's stretched subject link inside its own grid cell. Long
    subject names (especially on phones) must never cover another card. */
-.subject-card.sandook-chest-tile { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.subject-card.sandook-chest-tile { min-width: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 .sandook-chest-tile .sandook-chest-overlay { min-width: 0; width: 100%; }
-.sandook-chest-tile .subject-card-link { max-width: 100%; overflow-wrap: anywhere; }
+.sandook-chest-tile .subject-card-link { flex-shrink: 0; max-width: 100%; margin-left: 0; overflow-wrap: anywhere; }
+.sandook-chest-tile .subject-card-files { flex-shrink: 0; margin: 0; padding-top: 0; }
+@media (max-width: 720px) {
+  /* The dashboard is a horizontal scroller, not the two-column book grid.
+     Give each chest a definite width independent of intrinsic grid sizing. */
+  .study-desk .book-row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(268px, 84vw);
+  }
+  .study-desk .book-row > .subject-card.sandook-chest-tile {
+    width: min(268px, 84vw);
+    justify-self: center;
+  }
+}
