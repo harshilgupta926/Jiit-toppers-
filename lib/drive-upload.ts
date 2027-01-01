@@ -1,4 +1,5 @@
 import 'server-only';
+import { scannerConfig, scanDocument } from '@/lib/files/scan.mjs';
 
 import { SIGNATURE_BYTES, readStart, startsLikeType } from '@/lib/files/file-signature.mjs';
 
@@ -29,6 +30,7 @@ async function token() {
 }
 
 export async function beginDriveUpload(name: string, mime: string, size: number) {
+  scannerConfig();
   const folder = process.env.DRIVE_UPLOAD_FOLDER_ID;
   if (!folder) throw new Error('DRIVE_NOT_CONFIGURED');
   const authorization = 'Bearer ' + await token();
@@ -65,7 +67,13 @@ export async function verifyDriveUpload(id: string, expectedSize: bigint, mime: 
     headers: { authorization, range: `bytes=0-${SIGNATURE_BYTES - 1}` }, cache: 'no-store', signal: AbortSignal.timeout(15000),
   });
   if (!start.ok) throw new Error('DRIVE_VERIFY_FAILED');
-  return startsLikeType(await readStart(start), mime);
+  if (!startsLikeType(await readStart(start), mime)) return false;
+  const config = scannerConfig();
+  const media = await fetch(file + '&alt=media', {
+    headers: { authorization }, cache: 'no-store', signal: AbortSignal.timeout(20000),
+  });
+  if (media.status !== 200) throw new Error('DRIVE_VERIFY_FAILED');
+  return scanDocument(media, Number(expectedSize), mime, config);
 }
 
 export async function deleteDriveUpload(id: string) {

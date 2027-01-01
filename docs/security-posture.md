@@ -99,8 +99,19 @@ stay, without the person. Backups made earlier keep the data until they expire (
 ## Uploads
 
 A file is accepted only if it is in the upload folder with the expected size and type, and begins the
-way that type does (`lib/files/file-signature.mjs`). It is not scanned for viruses, and a zip file
-renamed to `.docx` is not told apart from a real one. A moderator still opens each file before approving it.
+way that type does (`lib/files/file-signature.mjs`). Direct uploads also require a trusted private HTTPS scanning service.
+Set server-only UPLOAD_SCAN_URL and UPLOAD_SCAN_TOKEN. The service must accept a raw binary
+POST with bearer authentication (up to 20 MiB), scan for malware and inspect the actual document
+format including Office archive structure. Return HTTP 200 and JSON with clean set to true and
+detectedMime set to the verified MIME type only after both checks pass. Test with a harmless
+fixture in preview. Missing configuration blocks new direct uploads. Unavailable or negative
+verdicts prevent verification and approval. External links are outside this scan.
+
+Vercel production npm builds run scripts/check-deployment.mjs. Rehearse with
+node scripts/check-deployment.mjs using preview credentials first. It checks the runtime
+role, Redis PING and scanner configuration (not a real scan). Configure the limited login
+below and both Upstash secrets before promotion. Production counters refuse requests if
+Redis is missing. Roll back to the previous deployment if necessary.
 
 ## Switching the site to its own login
 
@@ -166,7 +177,7 @@ A dump names these roles but does not contain them. `docs/operations.md` has the
 
 ## Other verified limitations
 
-- Redis-backed rate limits are shared only when both Upstash REST secrets are configured. Without them, the current fallback is process-local memory; that is not distributed protection.
+- Redis-backed rate limits are shared only when both Upstash REST secrets are configured. Outside Vercel production, the fallback is process-local memory; that is not distributed protection.
 - Health checks report cache connectivity separately and do not claim that a configured auth provider has been end-to-end authenticated.
 - Database backup validation checks the custom-format archive and the CI restore workflow tests restoreability in a disposable PostgreSQL instance. This is not a substitute for Neon PITR or an independently stored off-site copy.
 - Provider-managed authentication remains the source of truth. Password hashing and MFA must be configured with the auth provider; do not add a second password store to the application.

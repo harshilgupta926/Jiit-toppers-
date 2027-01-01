@@ -52,12 +52,14 @@ test('a file must begin the way its type says', () => {
 });
 
 test('an uploaded file is opened before it is accepted', async t => {
-  Object.assign(process.env, { DRIVE_UPLOAD_CLIENT_ID: 'id', DRIVE_UPLOAD_CLIENT_SECRET: 'secret', DRIVE_UPLOAD_REFRESH_TOKEN: 'refresh', DRIVE_UPLOAD_FOLDER_ID: 'folder' });
+  Object.assign(process.env, { UPLOAD_SCAN_URL: 'https://scan.invalid/', UPLOAD_SCAN_TOKEN: 'fake', DRIVE_UPLOAD_CLIENT_ID: 'id', DRIVE_UPLOAD_CLIENT_SECRET: 'secret', DRIVE_UPLOAD_REFRESH_TOKEN: 'refresh', DRIVE_UPLOAD_FOLDER_ID: 'folder' });
   const { verifyDriveUpload } = await import('../lib/drive-upload.ts');
   const details = { id: 'file', size: '9', mimeType: 'application/pdf', trashed: false, parents: ['folder'] };
   let content, metadata, ranges;
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (String(url).startsWith('https://oauth2.googleapis.com/')) return Response.json({ access_token: 'access' });
+    if (String(url) === 'https://scan.invalid/') return Response.json({ clean: true, detectedMime: 'application/pdf' });
+    if (String(url).includes('alt=media') && !options.headers.range) return new Response('%PDF-1.7\n');
     if (!String(url).includes('alt=media')) return Response.json(metadata);
     ranges.push(options.headers.range);
     return content;

@@ -10,7 +10,7 @@
 export const PERFORMANCE_KEY = 'jt-performance';
 
 /** The longest the starting screen may keep a student waiting for its pictures. */
-const INTRO_WAIT_MS = 2500;
+const INTRO_WAIT_MS = 850;
 
 export const introInitScript =
   `(function(){var d=document.documentElement;try{` +
@@ -18,7 +18,7 @@ export const introInitScript =
   `var weak=(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||c.saveData||(/^(slow-2g|2g)$/.test(c.effectiveType||''));` +
   `if(p==='"lite"'||(p!=='"full"'&&weak))d.classList.add('lite');` +
   `if(localStorage.getItem('jt-calm'))d.classList.add('calm');if(localStorage.getItem('jt-reading'))d.classList.add('reading');` +
-  `var s=sessionStorage;if(s.getItem('jt-intro')||d.classList.contains('lite')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro-done');` +
+  `var s=sessionStorage;if(matchMedia('(max-width: 720px)').matches||s.getItem('jt-intro')||d.classList.contains('lite')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro-done');` +
   // Hold the starting screen on black until its pictures are ready; on a slow line, go straight to the page.
   `else{s.setItem('jt-intro','1');d.classList.add('intro-wait');` +
   `var t=matchMedia('(max-aspect-ratio: 3/4)').matches?'-tall':'',left=3,go=function(c){d.classList.remove('intro-wait');if(c)d.classList.add(c);};` +

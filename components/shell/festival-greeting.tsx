@@ -71,7 +71,7 @@ export function FestivalGreeting({ firstName }: { firstName: string | null }) {
     const next = cardFor(festival, istYmd(), firstName);
     if (!next || seen().includes(next.id)) return;
     // After the intro screen has gone.
-    const wait = document.documentElement.classList.contains('intro-done') ? 2600 : 6500;
+    const wait = document.documentElement.classList.contains('intro-done') ? 2600 : 3800;
     const timer = window.setTimeout(() => setCard(next), next.id.startsWith('preview:') ? 300 : wait);
     return () => window.clearTimeout(timer);
   }, [festival, firstName, off, signingIn]);

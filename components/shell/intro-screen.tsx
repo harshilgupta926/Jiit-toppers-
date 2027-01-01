@@ -22,12 +22,7 @@ export function IntroScreen() {
   useEffect(() => {
     const screen = ref.current;
     if (!screen) return;
-    const finish = () => {
-      setGone(true);
-      // Fetched ahead, so the page loader has its picture the first time it shows.
-      const still = document.documentElement.classList.contains('lite') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      new Image().src = still ? '/intro/sphere-still.webp' : '/intro/sphere.webp';
-    };
+    const finish = () => setGone(true);
     // It may have ended, or been turned off, before React arrived.
     const style = getComputedStyle(screen);
     const early = style.visibility === 'hidden' || style.display === 'none' ? window.setTimeout(finish, 0) : undefined;
@@ -62,7 +57,7 @@ export function IntroScreen() {
         <p className="intro-title">
           {TITLE.map(word => (
             <span key={word} className="intro-word">
-              {[...word].map(char => <span key={letter} style={{ animationDelay: `${3.3 + letter++ * 0.055}s` }}>{char}</span>)}
+              {[...word].map(char => <span key={letter} style={{ animationDelay: `${1.65 + letter++ * 0.0275}s` }}>{char}</span>)}
             </span>
           ))}
         </p>

@@ -163,6 +163,7 @@ export async function hitWindow(key: string, windowMs: number): Promise<{ count:
   }
 
   const now = Date.now();
+  if (process.env.VERCEL_ENV === 'production') throw new Error('Shared rate limiter required');
   if (memCounters.size > 5_000) {
     for (const [key, value] of memCounters.entries()) if (value.expiresAt <= now) memCounters.delete(key);
   }

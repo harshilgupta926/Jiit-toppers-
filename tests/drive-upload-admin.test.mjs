@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import * as scan from '../lib/files/scan.mjs';
 import * as signature from '../lib/files/file-signature.mjs';
 import { addressCeiling } from '../lib/server/rate-limit-core.mjs';
 import ts from 'typescript';
@@ -40,7 +41,7 @@ function request(body, method = 'POST', requestOrigin = origin) {
 function fixture({ role = 'ADMIN', signedIn = true, allowed = true, verified = true, count = 0, fail = false, missing = false, record, liveDrive } = {}) {
   const writes = [];
   const resource = { id: 'r1', uploaderId: 'u1', storageKey: 'file1', sizeBytes: 100n, mimeType: mime, status: 'PENDING', sourceUrl: null, ...record };
-  const drive = load('lib/drive-upload.ts', { 'server-only': {}, '@/lib/files/file-signature.mjs': signature });
+  const drive = load('lib/drive-upload.ts', { 'server-only': {}, '@/lib/files/scan.mjs': scan, '@/lib/files/file-signature.mjs': signature });
   const db = {
     resource: {
       count: async () => count,
@@ -152,7 +153,7 @@ test('live Google Drive upload, verification and admin decision', {
     assert.ok(process.env['DRIVE_UPLOAD_' + key], 'Missing DRIVE_UPLOAD_' + key);
   }
   const drive = load('lib/drive-upload.ts', {
-    'server-only': {}, '@/lib/files/file-signature.mjs': signature,
+    'server-only': {}, '@/lib/files/scan.mjs': scan, '@/lib/files/file-signature.mjs': signature,
     globals: { fetch, process },
   });
   const student = fixture({ role: 'STUDENT', liveDrive: drive });

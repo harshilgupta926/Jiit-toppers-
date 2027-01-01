@@ -6,7 +6,7 @@
 .intro-screen {
   --m: max(3.33334vw, 7.35295vh);
   position: fixed; inset: 0; z-index: 400; overflow: hidden; background: #05070d; color: #fbf1da;
-  animation: intro-fade 0.6s ease-in 4.8s forwards, intro-out 0.01s linear 5.4s forwards;
+  animation: intro-fade 0.3s ease-in 2.4s forwards, intro-out 0.005s linear 2.7s forwards;
 }
 .intro-done .intro-screen { display: none; }
 /* Held on black until its pictures are ready. */
@@ -15,43 +15,43 @@
 .intro-dawn {
   position: absolute; inset: 0; transform-origin: 50% 60%; will-change: transform;
   background: linear-gradient(180deg, rgba(8, 10, 28, 0.62), rgba(8, 10, 28, 0.3) 55%, transparent 72%), url('/intro/dawn.webp') 50% 100% / cover #2a2138;
-  animation: intro-approach 3.6s cubic-bezier(0.2, 0.6, 0.3, 1) 1.8s both;
+  animation: intro-approach 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) 0.9s both;
 }
 .intro-stage {
   position: absolute; left: 50%; top: 50%; width: calc(var(--m) * 30); height: calc(var(--m) * 13.6);
   margin: calc(var(--m) * -6.8) 0 0 calc(var(--m) * -15);
   perspective: calc(var(--m) * 14); perspective-origin: 50% calc(50% + var(--m) * 1.8);
-  animation: intro-lights 0.7s ease-out both;
+  animation: intro-lights 0.35s ease-out both;
 }
-.intro-camera { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; animation: intro-dolly 3.3s linear both; }
-.intro-wall { position: absolute; inset: 0; background: url('/intro/gate.webp') center / 100% 100%; animation: intro-fade 0.25s linear 3.02s forwards; }
+.intro-camera { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; animation: intro-dolly 1.65s linear both; }
+.intro-wall { position: absolute; inset: 0; background: url('/intro/gate.webp') center / 100% 100%; animation: intro-fade 0.125s linear 1.51s forwards; }
 .intro-door {
   position: absolute; top: calc(var(--m) * 5.1); left: calc(var(--m) * 12.7); width: calc(var(--m) * 2.31); height: calc(var(--m) * 6);
   transform: translateZ(calc(var(--m) * -1.2));
 }
 .intro-door::before { content: ''; position: absolute; inset: 0; background: url('/intro/door.webp') center / 100% 100%; }
 .intro-door-r::before { transform: scaleX(-1); }
-.intro-door-l { transform-origin: 0 50%; animation: intro-swing-l 1.5s cubic-bezier(0.45, 0, 0.3, 1) 1.45s both, intro-fade 0.2s linear 2.9s forwards; }
-.intro-door-r { left: calc(var(--m) * 14.99); transform-origin: 100% 50%; animation: intro-swing-r 1.5s cubic-bezier(0.45, 0, 0.3, 1) 1.45s both, intro-fade 0.2s linear 2.9s forwards; }
+.intro-door-l { transform-origin: 0 50%; animation: intro-swing-l 0.75s cubic-bezier(0.45, 0, 0.3, 1) 0.725s both, intro-fade 0.1s linear 1.45s forwards; }
+.intro-door-r { left: calc(var(--m) * 14.99); transform-origin: 100% 50%; animation: intro-swing-r 0.75s cubic-bezier(0.45, 0, 0.3, 1) 0.725s both, intro-fade 0.1s linear 1.45s forwards; }
 
 /* Daylight through the opening doors */
 .intro-flare {
   position: absolute; inset: 0; opacity: 0;
   background: radial-gradient(75vmax 75vmax at 50% 60%, rgba(255, 226, 170, 0.85), rgba(255, 176, 90, 0.4) 35%, transparent 72%);
-  animation: intro-flare 1.7s ease-in-out 1.9s both;
+  animation: intro-flare 0.85s ease-in-out 0.95s both;
 }
 
 /* The name */
 .intro-words { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 0 20px 16vh; text-align: center; }
-.intro-crest { filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5)); animation: intro-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 3.1s both; }
+.intro-crest { filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5)); animation: intro-rise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) 1.55s both; }
 .intro-title { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.3em; margin: 0; font-family: var(--font-head); font-weight: 800; font-size: clamp(2.3rem, 8.5vw, 5.4rem); line-height: 1.05; letter-spacing: 0.05em; color: #ffe2a0; text-shadow: 0 1px 1px rgba(60, 30, 4, 0.9), 0 6px 30px rgba(0, 0, 0, 0.65); }
 .intro-word { white-space: nowrap; }
-.intro-word > span { display: inline-block; animation: intro-letter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.intro-rule { width: min(420px, 70vw); height: 2px; background: linear-gradient(90deg, transparent, #ffd97a, transparent); animation: intro-draw 0.6s ease-out 3.8s both; }
-.intro-sub { margin: 0; font-size: clamp(1rem, 2.4vw, 1.25rem); font-weight: 600; color: #fff3d6; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8); animation: intro-rise 0.5s ease-out 3.95s both; }
+.intro-word > span { display: inline-block; animation: intro-letter 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.intro-rule { width: min(420px, 70vw); height: 2px; background: linear-gradient(90deg, transparent, #ffd97a, transparent); animation: intro-draw 0.3s ease-out 1.9s both; }
+.intro-sub { margin: 0; font-size: clamp(1rem, 2.4vw, 1.25rem); font-weight: 600; color: #fff3d6; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8); animation: intro-rise 0.25s ease-out 1.975s both; }
 
 /* Film bars and the way out */
-.intro-bar { position: absolute; inset: 0 0 auto; height: 7vh; background: #000; animation: intro-bar 0.5s ease-in-out 4.75s forwards; }
+.intro-bar { position: absolute; inset: 0 0 auto; height: 7vh; background: #000; animation: intro-bar 0.25s ease-in-out 2.375s forwards; }
 .intro-bar-end { inset: auto 0 0; animation-name: intro-bar-end; }
 .intro-skip { position: absolute; right: 18px; bottom: calc(2vh + env(safe-area-inset-bottom)); font-size: 0.85rem; font-weight: 600; color: #efe3c6; }
 
@@ -89,4 +89,4 @@
 @keyframes keep-turn { to { transform: translateX(-100%); } }
 /* Where nothing turns, one frame is enough: 13 KB in place of the whole strip. */
 .lite .keep-sphere > span { width: 100%; background-image: url('/intro/sphere-still.webp'); animation: none; }
-@media (prefers-reduced-motion: reduce) { .keep-sphere > span { width: 100%; background-image: url('/intro/sphere-still.webp'); animation: none; } }
+@media (max-width: 720px), (prefers-reduced-motion: reduce) { .keep-sphere > span { width: 100%; background-image: url('/intro/sphere-still.webp'); animation: none; } }
